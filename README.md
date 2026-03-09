@@ -15,6 +15,12 @@ MemoryVault MCP connects AI coding assistants (GitHub Copilot, Claude, etc.) to 
 - `list_related_branches` - Find related git branches
 - `health_check` - Server health status
 
+## Live Instance
+
+**Production Server:** https://memoryvault-mcp.onrender.com/mcp
+
+Contact the administrator for access token.
+
 ## Prerequisites
 
 **Required:** TrueMem AI application with populated data
@@ -22,32 +28,6 @@ MemoryVault MCP connects AI coding assistants (GitHub Copilot, Claude, etc.) to 
 2. Feature memories created for stories
 3. Discussion notes added (requirements, edge-cases, changes, etc.)
 4. PostgreSQL database with TrueMem schema
-
-## Architecture
-
-**Data Source:** PostgreSQL database from TrueMem AI  
-**Runtime:** Python 3.11+ with MCP SDK  
-**Transport Modes:**
-- **stdio** - Local IDE integration (process launch)
-- **http** - Cloud deployment (REST API)
-
-## Configuration
-
-### Transport Mode Selection
-
-Set `MCP_TRANSPORT` environment variable:
-- `stdio` - For local Copilot/IDE usage
-- `http` - For cloud-hosted deployment (Render, AWS, etc.)
-
-### HTTP Mode Settings
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `MCP_HOST` | `0.0.0.0` | Bind address |
-| `MCP_PORT` | `8000` | Server port (Render uses `$PORT`) |
-| `MCP_HTTP_PATH` | `/mcp` | MCP endpoint path |
-| `MCP_REQUIRE_AUTH_FOR_HTTP` | `true` | Enable bearer token auth |
-| `MCP_API_TOKEN` | - | Authentication token (required if auth enabled) |
 
 ## Quick Start
 
@@ -62,24 +42,6 @@ cp .env.example .env
 export MCP_TRANSPORT=stdio  # Windows: set MCP_TRANSPORT=stdio
 python -m src.main
 ```
-
-### Cloud Deployment (http)
-
-See [README_RENDER_DOCKER.md](README_RENDER_DOCKER.md) for detailed Render deployment guide.
-
-**Minimum environment variables:**
-```env
-DATABASE_URL=postgresql+asyncpg://user:pass@host:5432/db
-AUTH_TOKEN_SECRET=<random-secret>
-MCP_TRANSPORT=http
-MCP_REQUIRE_AUTH_FOR_HTTP=true
-MCP_API_TOKEN=<random-token>
-READ_ONLY_MODE=true
-```
-
-**Endpoints:**
-- Health: `GET /healthz`
-- MCP: `POST /mcp` (with `Authorization: Bearer <token>` header)
 
 ## GitHub Copilot Integration
 
@@ -103,21 +65,25 @@ Add to `.vscode/settings.json`:
 }
 ```
 
-### Remote (http)
+### Remote (Production)
+
+Connect to the live production server:
 
 ```json
 {
   "mcp.servers": {
     "memoryvault": {
       "transport": "http",
-      "url": "https://your-service.onrender.com/mcp",
+      "url": "https://memoryvault-mcp.onrender.com/mcp",
       "headers": {
-        "Authorization": "Bearer your-token-here"
+        "Authorization": "Bearer <your-token-here>"
       }
     }
   }
 }
 ```
+
+Contact administrator for access token.
 
 ## Usage Example
 
@@ -127,20 +93,6 @@ In Copilot Chat:
 @memoryvault Show me all edge cases for user authentication
 @memoryvault What branches are related to the login feature?
 ```
-
-## Environment Variables
-
-**Required:**
-```env
-DATABASE_URL=postgresql+asyncpg://user:pass@host:5432/db
-AUTH_TOKEN_SECRET=<random-secret>
-MCP_TRANSPORT=http
-MCP_REQUIRE_AUTH_FOR_HTTP=true
-MCP_API_TOKEN=<random-token>
-READ_ONLY_MODE=true
-```
-
-See `.env.example` for complete configuration options.
 
 ## Security Notes
 
@@ -156,6 +108,5 @@ Pull requests welcome. For major changes, open an issue first.
 
 ## License
 
-MIT
-
+Naga Phanindra ravuri
 
