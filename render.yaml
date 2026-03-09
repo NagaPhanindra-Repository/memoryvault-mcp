@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: memoryvault-mcp
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /healthz
+    envVars:
+      - key: MCP_TRANSPORT
+        value: "http"
+      - key: MCP_HOST
+        value: "0.0.0.0"
+      - key: MCP_PORT
+        value: "8000"
+      - key: MCP_HTTP_PATH
+        value: "/mcp"
+      - key: MCP_REQUIRE_AUTH_FOR_HTTP
+        value: "true"
+      - key: MCP_LOG_LEVEL
+        value: "info"
+      - key: LOG_FORMAT
+        value: "json"
+      - key: READ_ONLY_MODE
+        value: "true"
+      - key: ENABLE_AUDIT_LOG
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH_TOKEN_SECRET
+        sync: false
+      - key: MCP_API_TOKEN
+        sync: false
